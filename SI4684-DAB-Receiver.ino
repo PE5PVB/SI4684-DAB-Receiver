@@ -287,6 +287,7 @@ void setup(void) {
   attachInterrupt(digitalPinToInterrupt(ROTARY_PIN_2B), read_encoder2, CHANGE);
 
   tft.setSwapBytes(true);
+  tft.setTextWrap(false);
   tft.fillScreen(BackgroundColor);
 
   OneBigLineSprite.createSprite(270, 30);

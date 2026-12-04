@@ -801,7 +801,7 @@ void ShowEN(void) {
   }
 
   if (EnsembleNameOld != radio.ASCII(radio.EnsembleLabel, radio.EnsembleLabelCharset) || displayreset) {
-    tft.fillRect(167, 162, 145, 16, BackgroundColor4);
+    tft.fillRect(167, 162, 145, 20, BackgroundColor4);
     if (tuning || !radio.signallock) {
       if (tuning) {
         tftPrint(0, myLanguage[language][75], 238, 162, SecondaryColor, SecondaryColorSmooth, 16);
