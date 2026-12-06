@@ -801,16 +801,17 @@ void ShowEN(void) {
   }
 
   if (EnsembleNameOld != radio.ASCII(radio.EnsembleLabel, radio.EnsembleLabelCharset) || displayreset) {
-    tft.fillRect(167, 162, 145, 20, BackgroundColor4);
-    if (tuning || !radio.signallock) {
-      if (tuning) {
-        tftPrint(0, myLanguage[language][75], 238, 162, SecondaryColor, SecondaryColorSmooth, 16);
-      } else if (!radio.signallock) {
-        tftPrint(0, myLanguage[language][76], 238, 162, SecondaryColor, SecondaryColorSmooth, 16);
-      }
+    LongSprite.pushImage(-167, -162, 320, 240, Background);
+    LongSprite.setTextDatum(TC_DATUM);
+    LongSprite.setTextColor(SecondaryColor, SecondaryColorSmooth, false);
+    if (tuning) {
+      LongSprite.drawString(myLanguage[language][75], 75, 0);
+    } else if (!radio.signallock) {
+      LongSprite.drawString(myLanguage[language][76], 75, 0);
     } else {
-      tftPrint(0, radio.ASCII(radio.EnsembleLabel, radio.EnsembleLabelCharset), 238, 162, SecondaryColor, SecondaryColorSmooth, 16);
+      LongSprite.drawString(String(radio.ASCII(radio.EnsembleLabel, radio.EnsembleLabelCharset)), 75, 0);
     }
+    LongSprite.pushSprite(167, 162);
     EnsembleNameOld = radio.ASCII(radio.EnsembleLabel, radio.EnsembleLabelCharset);
 
   }
